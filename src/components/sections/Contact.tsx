@@ -56,7 +56,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       className="fixed inset-0 z-[300] flex items-center justify-center p-6"
-      style={{ backgroundColor: "rgba(0,0,0,0.85)" }}
+      style={{ backgroundColor: "var(--modal-backdrop)" }}
       onClick={onClose}
     >
       <motion.div
@@ -64,12 +64,12 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
         animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
         exit={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="relative w-full max-w-2xl border border-[#1a1a1a]"
-        style={{ backgroundColor: "#0a0a0a" }}
+        className="relative w-full max-w-2xl border-gray-800"
+        style={{ backgroundColor: "var(--modal-bg)", border: "1px solid var(--nav-border)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-8 py-6 border-b border-[#1a1a1a]">
+        <div className="flex items-center justify-between px-8 py-6 border-b border-gray-800">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -83,7 +83,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.27, duration: 0.5, ease: EASE }}
-              className="text-2xl font-bold text-white"
+              className="text-2xl font-bold text-foreground"
             >
               Pick your platform.
             </motion.h3>
@@ -93,7 +93,8 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35 }}
             onClick={onClose}
-            className="w-9 h-9 border border-[#222] flex items-center justify-center text-[#555] hover:text-white hover:border-[#E01B22] transition-colors duration-200"
+            className="w-9 h-9 flex items-center justify-center text-[#555] hover:text-foreground hover:border-[#E01B22] transition-colors duration-200"
+            style={{ border: "1px solid var(--nav-border)" }}
             aria-label="Close"
           >
             +
@@ -127,7 +128,7 @@ function SocialItem({ s, index }: { s: (typeof SOCIALS)[0]; index: number }) {
 
   const inner = (
     <motion.div
-      className="group flex items-center gap-5 py-4 border-b border-[#111]"
+      className="group flex items-center gap-5 py-4 border-b border-gray-800"
       whileHover={{ x: 6 }}
       transition={{ duration: 0.3, ease: EASE }}
     >
@@ -140,7 +141,7 @@ function SocialItem({ s, index }: { s: (typeof SOCIALS)[0]; index: number }) {
           whileHover={{ y: -2 }}
           transition={{ duration: 0.25, ease: EASE }}
         >
-          <span className="text-lg font-semibold text-white group-hover:text-[#E01B22] transition-colors duration-200">
+          <span className="text-lg font-semibold text-foreground group-hover:text-[#E01B22] transition-colors duration-200">
             {s.label}
           </span>
           <span className="font-mono text-xs text-[#555] group-hover:text-[#888] transition-colors duration-200">
@@ -209,12 +210,11 @@ export default function Contact() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-3 font-mono text-sm tracking-widest uppercase border border-red-brand px-8 py-4 text-foreground hover:bg-red-brand transition-colors duration-300 group"
+          className="inline-flex items-center gap-3 font-mono text-sm tracking-widest uppercase border border-red-brand px-8 py-4 text-foreground hover:bg-red-brand hover:text-white transition-colors duration-300 group"
         >
           Say Hello
           <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
         </motion.button>
-
       </motion.div>
 
       <AnimatePresence>

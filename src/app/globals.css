@@ -6,6 +6,25 @@
   --background: #080808;
   --foreground: #F0F0F0;
   --red-brand: #E01B22;
+  --nav-bg-open: rgba(10,10,10,0.95);
+  --nav-bg-scrolled: rgba(10,10,10,0.75);
+  --nav-border: #2a2a2a;
+  --ui-border: rgba(255,255,255,0.12);
+  --modal-backdrop: rgba(0,0,0,0.85);
+  --modal-bg: #0a0a0a;
+  --logo-filter: brightness(0) invert(1);
+}
+
+html.light {
+  --background: #F2F2F2;
+  --foreground: #111111;
+  --nav-bg-open: rgba(242,242,242,0.97);
+  --nav-bg-scrolled: rgba(242,242,242,0.88);
+  --nav-border: #DDDDDD;
+  --ui-border: rgba(0,0,0,0.15);
+  --modal-backdrop: rgba(0,0,0,0.55);
+  --modal-bg: #FAFAFA;
+  --logo-filter: brightness(0) saturate(100%) opacity(0.4);
 }
 
 * {
@@ -16,17 +35,16 @@
 
 html {
   scroll-behavior: smooth;
-  background: #080808; /* prevents flash of browser-default color */
+  background: var(--background);
 }
 
 body {
-  background: #080808;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Hide scrollbar during loading */
 body.loading {
   overflow: hidden;
 }
@@ -37,7 +55,7 @@ body.loading {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F0F0F;
+  background: var(--nav-border);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -45,13 +63,12 @@ body.loading {
   border-radius: 2px;
 }
 
-/* Selection color */
 ::selection {
   background: #E01B22;
   color: #F0F0F0;
 }
 
-/* Subtle grain overlay using CSS only — no external SVG */
+/* Grain overlay */
 body::before {
   content: "";
   position: fixed;
@@ -64,6 +81,12 @@ body::before {
   opacity: 0.03;
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAAAAAAAAAAAAAAAAAAAAAADgKxmiAAAABnRSTlMCAgICAgLe6MBpAAAASElEQVQ4y2NgYGBgJCIiYiQmJiYmIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIlIAAFRiBCuJHPKsAAAAAElFTkSuQmCC");
 }
+
+/* Light mode overrides */
+html.light .border-gray-800 { border-color: #DDDDDD; }
+html.light .border-gray-700 { border-color: #CCCCCC; }
+html.light .text-white { color: #111111; }
+html.light .hover\:text-white:hover { color: #111111; }
 
 @layer utilities {
   .text-balance {

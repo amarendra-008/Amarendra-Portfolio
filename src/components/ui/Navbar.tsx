@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { usePageTransition } from "@/context/TransitionContext";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
@@ -43,7 +44,7 @@ function AboutCard() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="w-full cursor-pointer"
       >
-        <div className="w-full aspect-[16/9] mb-2 border border-[#222] overflow-hidden relative">
+        <div className="w-full aspect-[16/9] mb-2 overflow-hidden relative" style={{ border: "1px solid var(--nav-border)" }}>
           <img src="/hayden.jpg" alt="Hayden Thai" className="w-full h-full object-cover object-top" />
           <div
             className="absolute bottom-3 left-3 w-7 h-7 border border-[#E01B22] flex items-center justify-center"
@@ -99,10 +100,10 @@ export default function Navbar({ visible }: { visible: boolean }) {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="fixed top-0 left-0 right-0 z-[200] grid grid-cols-[1fr_auto_1fr] items-center px-6 py-4"
         style={{
-          backgroundColor: open ? "rgba(10,10,10,0.95)" : scrolled ? "rgba(10,10,10,0.75)" : "transparent",
+          backgroundColor: open ? "var(--nav-bg-open)" : scrolled ? "var(--nav-bg-scrolled)" : "transparent",
           backdropFilter: (open || scrolled) ? "blur(16px)" : "none",
           WebkitBackdropFilter: (open || scrolled) ? "blur(16px)" : "none",
-          borderBottom: (open || scrolled) ? "1px solid #1a1a1a" : "none",
+          borderBottom: (open || scrolled) ? "1px solid var(--nav-border)" : "none",
           transition: "background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease",
         }}
       >
@@ -117,32 +118,33 @@ export default function Navbar({ visible }: { visible: boolean }) {
           className="flex items-center gap-3 group outline-none"
           aria-label={open ? "Close menu" : "Open menu"}
         >
-          <span className="font-mono text-xs tracking-[0.3em] text-white uppercase inline-block w-[3.2rem] text-right">
+          <span className="font-mono text-xs tracking-[0.3em] text-foreground uppercase inline-block w-[3.2rem] text-right">
             {open ? "Close" : "Menu"}
           </span>
           <div className="relative w-4 h-4 flex items-center justify-center">
             <motion.span
               animate={open ? { rotate: 45, y: 0, width: 14 } : { rotate: 0, y: -4, width: 14 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="absolute block bg-white origin-center rounded-sm"
+              className="absolute block bg-foreground origin-center rounded-sm"
               style={{ width: 14, height: 1.5 }}
             />
             <motion.span
               animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
               transition={{ duration: 0.15 }}
-              className="absolute block bg-white rounded-sm"
+              className="absolute block bg-foreground rounded-sm"
               style={{ width: 14, height: 1.5 }}
             />
             <motion.span
               animate={open ? { rotate: -45, y: 0, width: 14 } : { rotate: 0, y: 4, width: 14 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="absolute block bg-white origin-center rounded-sm"
+              className="absolute block bg-foreground origin-center rounded-sm"
               style={{ width: 14, height: 1.5 }}
             />
           </div>
         </button>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end items-center gap-3">
+          <ThemeToggle />
           <a
             href="#contact"
             onClick={(e) => handleNav(e, "#contact", "Contact")}
@@ -182,9 +184,9 @@ export default function Navbar({ visible }: { visible: boolean }) {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.65, ease: EASE }}
             className="fixed inset-0 z-[199] flex flex-col backdrop-blur-md"
-            style={{ backgroundColor: "rgba(10,10,10,0.92)" }}
+            style={{ backgroundColor: "var(--nav-bg-open)" }}
           >
-            <div className="h-[72px] border-b border-[#222]" />
+            <div className="h-[72px]" style={{ borderBottom: "1px solid var(--nav-border)" }} />
 
             <div className="flex flex-1 overflow-hidden">
               <div className="flex flex-col justify-center px-10 md:px-20 py-12 w-full md:w-[42%] gap-1">
@@ -209,7 +211,7 @@ export default function Navbar({ visible }: { visible: boolean }) {
                       />
                       <span
                         className="text-[clamp(2.2rem,5vw,4rem)] font-bold leading-none tracking-tight transition-colors duration-200"
-                        style={{ color: active === link.label ? "#E01B22" : "#ffffff" }}
+                        style={{ color: active === link.label ? "#E01B22" : "var(--foreground)" }}
                       >
                         {link.label}
                       </span>
@@ -223,17 +225,18 @@ export default function Navbar({ visible }: { visible: boolean }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 24 }}
                 transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-                className="hidden md:flex flex-col justify-center px-12 py-12 w-[26%] border-l border-[#222] gap-8"
+                className="hidden md:flex flex-col justify-center px-12 py-12 w-[26%] gap-8"
+                style={{ borderLeft: "1px solid var(--nav-border)" }}
               >
                 <div className="space-y-2">
                   <p className="font-mono text-[10px] tracking-[0.35em] text-[#555] uppercase mb-3">Contact</p>
-                  <a href="mailto:thaihayden@gmail.com" className="block font-mono text-xs text-[#888] hover:text-white transition-colors">
+                  <a href="mailto:thaihayden@gmail.com" className="block font-mono text-xs text-[#888] hover:text-foreground transition-colors">
                     thaihayden@gmail.com
                   </a>
-                  <a href="https://github.com/haydenthai" target="_blank" rel="noopener noreferrer" className="block font-mono text-xs text-[#888] hover:text-white transition-colors">
+                  <a href="https://github.com/haydenthai" target="_blank" rel="noopener noreferrer" className="block font-mono text-xs text-[#888] hover:text-foreground transition-colors">
                     GitHub: @haydenthai
                   </a>
-                  <a href="https://www.linkedin.com/in/haydenthai/" target="_blank" rel="noopener noreferrer" className="block font-mono text-xs text-[#888] hover:text-white transition-colors">
+                  <a href="https://www.linkedin.com/in/haydenthai/" target="_blank" rel="noopener noreferrer" className="block font-mono text-xs text-[#888] hover:text-foreground transition-colors">
                     LinkedIn: @haydenthai
                   </a>
                 </div>
@@ -260,14 +263,15 @@ export default function Navbar({ visible }: { visible: boolean }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 24 }}
                 transition={{ duration: 0.5, delay: 0.42, ease: EASE }}
-                className="hidden lg:flex flex-col justify-center px-12 py-12 w-[32%] border-l border-[#222] gap-6"
+                className="hidden lg:flex flex-col justify-center px-12 py-12 w-[32%] gap-6"
+                style={{ borderLeft: "1px solid var(--nav-border)" }}
               >
                 <AboutCard />
 
                 <div className="group cursor-pointer">
                   <div
-                    className="w-full aspect-[16/9] mb-2 border border-[#222] flex items-center justify-center"
-                    style={{ backgroundColor: "#0a0a0a" }}
+                    className="w-full aspect-[16/9] mb-2 flex items-center justify-center"
+                    style={{ backgroundColor: "var(--modal-bg)", border: "1px solid var(--nav-border)" }}
                   >
                     <span className="font-mono text-[10px] text-[#333] uppercase tracking-widest">
                       Featured Project

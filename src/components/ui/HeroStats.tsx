@@ -79,8 +79,8 @@ function AnimNumber({ realDisplay, suffix = "", animDelay, trigger }: NumProps) 
       <motion.p
         className="font-bold leading-none tabular-nums"
         style={{ fontSize: "clamp(2.6rem, 3.8vw, 4rem)" }}
-        initial={{ y: "100%", color: "#ffffff" }}
-        animate={trigger ? { y: "0%", color: isScrambling ? "#E01B22" : "#ffffff" } : { y: "100%", color: "#ffffff" }}
+        initial={{ y: "100%", color: "var(--foreground)" }}
+        animate={trigger ? { y: "0%", color: isScrambling ? "#E01B22" : "var(--foreground)" } : { y: "100%", color: "var(--foreground)" }}
         transition={{ duration: 0.8, delay: animDelay, ease: EASE }}
       >
         {display}

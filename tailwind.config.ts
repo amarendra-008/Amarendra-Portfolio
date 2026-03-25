@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,8 +10,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#080808",
-        foreground: "#F0F0F0",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
         red: {
           brand: "#E01B22",
           dark: "#A01218",

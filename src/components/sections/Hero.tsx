@@ -125,9 +125,9 @@ export default function Hero({ visible }: { visible: boolean }) {
         <div className="w-[1px] h-10 bg-[#2a2a2a] shrink-0" />
 
         <div className="flex items-center gap-14">
-          <img src="/crowdstrike.svg" alt="CrowdStrike" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "brightness(0) invert(1)" }} />
-          <img src="/tesla.svg" alt="Tesla" className="h-12 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "brightness(0) invert(1)" }} />
-          <img src="/amazon.svg" alt="Amazon" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "brightness(0) invert(1)" }} />
+          <img src="/crowdstrike.svg" alt="CrowdStrike" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/tesla.svg" alt="Tesla" className="h-12 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/amazon.svg" alt="Amazon" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
         </div>
       </motion.div>
     </section>
