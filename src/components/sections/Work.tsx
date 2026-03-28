@@ -1,38 +1,68 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import LockModal from "@/components/ui/LockModal";
 
 // To add a new project, append an entry to this array.
 // Fields: index (display number), title, tags (tech stack), description, year, link (GitHub/URL), status ("Live" | "Research" | "Archived")
 const PROJECTS = [
   {
     index: "01",
-    title: "FPGA Neural Network Inferencer",
-    tags: ["C", "Verilog", "VHDL", "Python"],
+    title: "TrackHabits",
+    tags: ["React Native", "Expo", "TypeScript", "iOS"],
     description:
-      "Full hardware SoC implementation of a 3-layer neural network accelerator for MNIST digit classification on a Basys3 Artix-7 FPGA. Integrates a RISC-V soft-core processor, custom memory-mapped Verilog modules, and Q8.8 fixed-point arithmetic with results displayed live on 7-segment LED via UART.",
+      "Habit tracking mobile app built with React Native and Expo, published on the Apple App Store. Features daily focus tracking, streak management, and persistent local storage. Designed for real users from day one.",
     year: "2024",
-    link: "https://github.com/haydenthai/FPGA-Neural-Network-Inferencer",
-    status: "Research",
+    link: "#",
+    status: "Live",
   },
   {
     index: "02",
-    title: "LinkedIn Discord Job Scraper Bot",
-    tags: ["Python", "Discord API", "SQLite", "JobSpy"],
+    title: "Cookie Theft Detector",
+    tags: ["Python", "macOS", "Security"],
     description:
-      "Discord bot that autonomously scrapes job listings from LinkedIn, Indeed, Glassdoor, Google, and ZipRecruiter and pipes them into a Discord channel. Deduplicates postings via SQLite and runs as a persistent background process.",
+      "Defensive security tool for macOS that monitors browser cookie databases for unauthorized access. Detects suspicious process activity, SQLite WAL file changes, and outbound network connections across Chrome, Brave, Firefox, Edge, and Safari.",
     year: "2024",
-    link: "https://github.com/haydenthai/Linkedin-Discord-Job-Scraper-Bot",
+    link: "https://github.com/amarendra-008/Cookie-Theft-Detector",
     status: "Live",
+  },
+  {
+    index: "03",
+    title: "C Compiler",
+    tags: ["Python", "MIPS32", "Compiler Design"],
+    description:
+      "A compiler for a subset of C that generates MIPS32 assembly. Built from scratch with a hand-written lexer, recursive descent parser, AST construction, and code generator. Includes a MIPS interpreter to execute the output directly.",
+    year: "2025",
+    link: "https://github.com/amarendra-008/litecc",
+    status: "Research",
+  },
+  {
+    index: "04",
+    title: "Assembler & Disassembler",
+    tags: ["Python", "MIPS32", "Systems"],
+    description:
+      "Bidirectional MIPS32 assembler and disassembler. Two-pass assembler with symbol table for forward label resolution across R/I/J-type instructions. Verified with 34 pytest unit tests including roundtrip binary checks.",
+    year: "2025",
+    link: "https://github.com/amarendra-008/Assembler-And-Disassembler",
+    status: "Research",
   },
 ];
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function ProjectRow({ project, index }: { project: (typeof PROJECTS)[0]; index: number }) {
+function ProjectRow({ project, index, onLock }: { project: (typeof PROJECTS)[0]; index: number; onLock: (action: () => void) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onLock(() => {
+      if (project.link && project.link !== "#") {
+        window.open(project.link, "_blank", "noopener noreferrer");
+      }
+    });
+  };
 
   return (
     <motion.div
@@ -41,11 +71,9 @@ function ProjectRow({ project, index }: { project: (typeof PROJECTS)[0]; index: 
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
     >
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 border-b border-gray-800 hover:border-red-brand/30 transition-colors duration-300"
+      <div
+        onClick={handleClick}
+        className="group relative flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 border-b border-gray-800 hover:border-red-brand/30 transition-colors duration-300 cursor-pointer"
       >
         <span className="font-mono text-xs text-gray-700 w-8 shrink-0">{project.index}</span>
 
@@ -81,14 +109,10 @@ function ProjectRow({ project, index }: { project: (typeof PROJECTS)[0]; index: 
           </span>
         </div>
 
-        <motion.span
-          className="absolute right-0 top-1/2 -translate-y-1/2 text-red-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          animate={{ x: [0, 4, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          →
-        </motion.span>
-      </a>
+        <span className="absolute right-0 top-1/2 -translate-y-1/2 font-mono text-[10px] text-gray-600 group-hover:text-red-brand transition-colors duration-300">
+          🔒
+        </span>
+      </div>
     </motion.div>
   );
 }
@@ -96,6 +120,7 @@ function ProjectRow({ project, index }: { project: (typeof PROJECTS)[0]; index: 
 export default function Work() {
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true });
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
 
   return (
     <section id="work" className="px-8 md:px-14 py-24 max-w-[1400px] mx-auto">
@@ -117,9 +142,23 @@ export default function Work() {
 
       <div>
         {PROJECTS.map((project, i) => (
-          <ProjectRow key={project.index} project={project} index={i} />
+          <ProjectRow
+            key={project.index}
+            project={project}
+            index={i}
+            onLock={(action) => setPendingAction(() => action)}
+          />
         ))}
       </div>
+
+      <AnimatePresence>
+        {pendingAction && (
+          <LockModal
+            onSuccess={pendingAction}
+            onClose={() => setPendingAction(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

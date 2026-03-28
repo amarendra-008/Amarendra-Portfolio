@@ -7,54 +7,14 @@ import { motion, useInView } from "framer-motion";
 // Fields: company, role, type ("Full-time" | "Internship" | "Contract"), period, location, description, tech (array of strings)
 const EXPERIENCE = [
   {
-    company: "CrowdStrike",
-    role: "Software Engineer",
-    type: "Full-time",
-    period: "Jun 2025 — Present",
-    location: "Remote",
+    company: "San Diego State University",
+    role: "B.S. Computer Science",
+    type: "Student",
+    period: "Aug 2024 — Present",
+    location: "San Diego, CA · On-site",
     description:
-      "Building and maintaining core product features at CrowdStrike. Working across the stack on high-scale security platform products.",
-    tech: ["TypeScript", "Ember.js"],
-  },
-  {
-    company: "Tesla",
-    role: "Software Engineer Intern",
-    type: "Internship",
-    period: "Sep 2024 — Jan 2025",
-    location: "Draper, UT · On-site",
-    description:
-      "Developed features for internal tooling and customer-facing applications within Tesla's software engineering team.",
-    tech: ["TypeScript", "React.js"],
-  },
-  {
-    company: "CrowdStrike",
-    role: "Software Engineer Intern",
-    type: "Internship",
-    period: "May 2024 — Aug 2024",
-    location: "Remote",
-    description:
-      "Contributed to CrowdStrike's platform as a software engineering intern, working on frontend systems used by security teams worldwide.",
-    tech: ["TypeScript", "Ember.js"],
-  },
-  {
-    company: "Amazon",
-    role: "Software Engineer Intern",
-    type: "Internship",
-    period: "May 2023 — Aug 2023",
-    location: "Seattle, WA · Hybrid",
-    description:
-      "Built and shipped features on Amazon's engineering teams, working with large-scale distributed systems and cloud infrastructure.",
-    tech: ["TypeScript", "AWS"],
-  },
-  {
-    company: "Amazon",
-    role: "Software Engineer Intern",
-    type: "Internship",
-    period: "May 2022 — Aug 2022",
-    location: "Seattle, WA",
-    description:
-      "Contributed to Amazon's software infrastructure, gaining hands-on experience with cloud services and scalable backend systems.",
-    tech: ["TypeScript", "AWS"],
+      "Studying Computer Science with a focus on systems programming, compiler design, and software engineering. Building hands-on projects spanning mobile apps, security tools, and low-level systems programming.",
+    tech: ["Python", "C", "Java", "MIPS32", "React Native"],
   },
 ];
 

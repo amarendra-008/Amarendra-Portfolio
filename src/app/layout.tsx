@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hayden Thai — Portfolio",
-  description: "Software Engineer & Developer",
-  keywords: ["software engineer", "developer", "portfolio", "full stack"],
+  title: "Amarendra Mishra | Portfolio",
+  description: "CS Student at SDSU. React, Next.js, TypeScript, and systems programming.",
+  keywords: ["software engineer", "developer", "portfolio", "React", "Next.js", "TypeScript"],
 };
 
 export default function RootLayout({
