@@ -2,17 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-
-function useCopy(text: string) {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
-  return { copied, copy };
-}
+import LockModal from "@/components/ui/LockModal";
 
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
@@ -20,34 +10,105 @@ const SOCIALS = [
   {
     index: "01",
     label: "GitHub",
-    handle: "@haydenthai",
-    href: "https://github.com/haydenthai",
+    handle: "@amarendra-008",
+    href: "https://github.com/amarendra-008",
     desc: "Code, projects & open source",
   },
   {
     index: "02",
     label: "LinkedIn",
-    handle: "haydenthai",
-    href: "https://www.linkedin.com/in/haydenthai/",
+    handle: "amarendra006",
+    href: "https://www.linkedin.com/in/amarendra006/",
     desc: "Professional background & experience",
   },
   {
     index: "03",
     label: "Discord",
-    handle: "Cougarb8",
+    handle: "divineog008",
     href: null,
     desc: "Ping me for anything casual",
   },
   {
     index: "04",
     label: "X",
-    handle: "@haydenthai_",
-    href: "https://x.com/haydenthai_",
+    handle: "@amarendramishra",
+    href: "https://x.com/amarendramishra",
     desc: "Thoughts, tech & random drops",
   },
 ];
 
+function SocialItem({
+  s,
+  index,
+  unlocked,
+  onUnlock,
+}: {
+  s: (typeof SOCIALS)[0];
+  index: number;
+  unlocked: boolean;
+  onUnlock: () => void;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const handleClick = () => {
+    if (!unlocked) { onUnlock(); return; }
+    if (s.href) {
+      window.open(s.href, "_blank", "noopener noreferrer");
+    } else {
+      navigator.clipboard.writeText(s.handle).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
+  return (
+    <motion.li
+      initial={{ opacity: 0, x: -24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.35 + index * 0.07, duration: 0.45, ease: EASE }}
+    >
+      <button className="w-full text-left" onClick={handleClick}>
+        <motion.div
+          className="group flex items-center gap-5 py-4 border-b border-gray-800"
+          whileHover={{ x: unlocked ? 6 : 0 }}
+          transition={{ duration: 0.3, ease: EASE }}
+        >
+          <span className="font-mono text-[10px] w-6 shrink-0 text-[#333] group-hover:text-[#E01B22] transition-colors duration-200">
+            {s.index}
+          </span>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-baseline gap-3">
+              <span className="text-lg font-semibold text-foreground group-hover:text-[#E01B22] transition-colors duration-200">
+                {s.label}
+              </span>
+              <span
+                className="font-mono text-xs text-[#555] transition-all duration-500 select-none"
+                style={{ filter: unlocked ? "none" : "blur(5px)" }}
+              >
+                {s.handle}
+              </span>
+            </div>
+            <p
+              className="font-mono text-[10px] tracking-wider text-[#333] uppercase mt-0.5 transition-all duration-500 select-none"
+              style={{ filter: unlocked ? "none" : "blur(4px)" }}
+            >
+              {s.desc}
+            </p>
+          </div>
+          <span className="font-mono text-[10px] text-[#333] group-hover:text-[#E01B22] shrink-0 transition-colors duration-200">
+            {unlocked ? (s.href ? "→" : copied ? "copied!" : "copy") : "🔒"}
+          </span>
+        </motion.div>
+      </button>
+    </motion.li>
+  );
+}
+
 function ConnectModal({ onClose }: { onClose: () => void }) {
+  const [unlocked, setUnlocked] = useState(false);
+  const [lockOpen, setLockOpen] = useState(false);
+
   return (
     <motion.div
       key="modal-backdrop"
@@ -64,7 +125,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
         animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
         exit={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="relative w-full max-w-2xl border-gray-800"
+        className="relative w-full max-w-2xl"
         style={{ backgroundColor: "var(--modal-bg)", border: "1px solid var(--nav-border)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -88,17 +149,42 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
               Pick your platform.
             </motion.h3>
           </div>
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.35 }}
-            onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center text-[#555] hover:text-foreground hover:border-[#E01B22] transition-colors duration-200"
-            style={{ border: "1px solid var(--nav-border)" }}
-            aria-label="Close"
-          >
-            +
-          </motion.button>
+          <div className="flex items-center gap-3">
+            {!unlocked && (
+              <motion.button
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.35 }}
+                onClick={() => setLockOpen(true)}
+                className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-[#555] hover:text-[#E01B22] transition-colors duration-200 px-3 py-2"
+                style={{ border: "1px solid var(--nav-border)" }}
+              >
+                <span>🔒</span>
+                <span>Unlock</span>
+              </motion.button>
+            )}
+            {unlocked && (
+              <motion.span
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="font-mono text-[10px] tracking-widest uppercase text-green-500 px-3 py-2"
+                style={{ border: "1px solid rgba(34,197,94,0.3)" }}
+              >
+                Unlocked
+              </motion.span>
+            )}
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              onClick={onClose}
+              className="w-9 h-9 flex items-center justify-center text-[#555] hover:text-foreground hover:border-[#E01B22] transition-colors duration-200"
+              style={{ border: "1px solid var(--nav-border)" }}
+              aria-label="Close"
+            >
+              +
+            </motion.button>
+          </div>
         </div>
 
         {/* Description */}
@@ -115,65 +201,26 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
         {/* Social list */}
         <ul className="px-8 pt-4 pb-8 space-y-1">
           {SOCIALS.map((s, i) => (
-            <SocialItem key={s.label} s={s} index={i} />
+            <SocialItem
+              key={s.label}
+              s={s}
+              index={i}
+              unlocked={unlocked}
+              onUnlock={() => setLockOpen(true)}
+            />
           ))}
         </ul>
       </motion.div>
+
+      <AnimatePresence>
+        {lockOpen && (
+          <LockModal
+            onSuccess={() => setUnlocked(true)}
+            onClose={() => setLockOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
-  );
-}
-
-function SocialItem({ s, index }: { s: (typeof SOCIALS)[0]; index: number }) {
-  const { copied, copy } = useCopy(s.handle);
-
-  const inner = (
-    <motion.div
-      className="group flex items-center gap-5 py-4 border-b border-gray-800"
-      whileHover={{ x: 6 }}
-      transition={{ duration: 0.3, ease: EASE }}
-    >
-      <span className="font-mono text-[10px] w-6 shrink-0 text-[#333] group-hover:text-[#E01B22] transition-colors duration-200">
-        {s.index}
-      </span>
-      <div className="flex-1 min-w-0">
-        <motion.div
-          className="flex items-baseline gap-3"
-          whileHover={{ y: -2 }}
-          transition={{ duration: 0.25, ease: EASE }}
-        >
-          <span className="text-lg font-semibold text-foreground group-hover:text-[#E01B22] transition-colors duration-200">
-            {s.label}
-          </span>
-          <span className="font-mono text-xs text-[#555] group-hover:text-[#888] transition-colors duration-200">
-            {s.handle}
-          </span>
-        </motion.div>
-        <p className="font-mono text-[10px] tracking-wider text-[#333] group-hover:text-[#555] uppercase mt-0.5 transition-colors duration-200">
-          {s.desc}
-        </p>
-      </div>
-      <span className="font-mono text-[10px] text-[#333] group-hover:text-[#E01B22] shrink-0 transition-colors duration-200">
-        {s.href ? "→" : copied ? "copied!" : "copy"}
-      </span>
-    </motion.div>
-  );
-
-  return (
-    <motion.li
-      initial={{ opacity: 0, x: -24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.35 + index * 0.07, duration: 0.45, ease: EASE }}
-    >
-      {s.href ? (
-        <a href={s.href} target="_blank" rel="noopener noreferrer">
-          {inner}
-        </a>
-      ) : (
-        <button className="w-full text-left" onClick={copy}>
-          {inner}
-        </button>
-      )}
-    </motion.li>
   );
 }
 
@@ -202,7 +249,7 @@ export default function Contact() {
         </h2>
 
         <p className="text-gray-500 text-sm max-w-md mx-auto leading-relaxed">
-          Currently available for full-time opportunities and select freelance projects.
+          Currently open to collaborations and cool projects.
           If you&apos;ve got something interesting in mind, let&apos;s talk.
         </p>
 
