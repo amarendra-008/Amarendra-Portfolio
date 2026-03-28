@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
-const BIRTHDAY = new Date(2000, 11, 19);
+const BIRTHDAY = new Date(2006, 7, 30);
 
 function getLiveAge() {
   const now = Date.now();
@@ -180,7 +180,7 @@ function LiveStat({ delay, trigger }: { delay: number; trigger: boolean }) {
         animate={trigger ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, delay: delay + 0.55 }}
       >
-        since dec 19, 2000
+        since aug 30, 2006
       </motion.p>
     </div>
   );
@@ -190,7 +190,7 @@ export default function HeroStats({ visible }: { visible: boolean }) {
   return (
     <div className="flex flex-col gap-10 w-full max-w-[280px]">
       <Stat
-        target={100000}
+        target={12000}
         suffix="+"
         label="Lines of code"
         sub="written"
@@ -200,17 +200,16 @@ export default function HeroStats({ visible }: { visible: boolean }) {
       />
       <Stat
         target={4}
-        suffix="+"
-        label="Years of experience"
-        sub="professionally"
+        label="Projects built"
+        sub="shipped & open source"
         delay={1.1}
         trigger={visible}
       />
       <LiveStat delay={1.3} trigger={visible} />
       <Stat
-        target={3}
-        label="Companies"
-        sub="amazon · tesla · crowdstrike"
+        target={1}
+        label="App Store"
+        sub="trackhabits · ios"
         delay={1.5}
         trigger={visible}
       />

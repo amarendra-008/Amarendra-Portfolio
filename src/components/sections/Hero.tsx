@@ -41,8 +41,8 @@ export default function Hero({ visible }: { visible: boolean }) {
   const show = { opacity: 1, y: 0 };
   const hide = { opacity: 0, y: 40 };
 
-  const hayden = useCodeScramble("Hayden");
-  const thai = useCodeScramble("Thai");
+  const amarendra = useCodeScramble("Amarendra");
+  const mishra = useCodeScramble("Mishra");
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-14 pb-24 pt-24 max-w-[1400px] mx-auto overflow-hidden">
@@ -59,7 +59,7 @@ export default function Hero({ visible }: { visible: boolean }) {
           animate={visible ? show : hide}
           className="font-mono text-xs tracking-[0.4em] text-[#E01B22] uppercase"
         >
-          Software Engineer
+          CS Student & Developer
         </motion.p>
 
         <motion.h1
@@ -69,18 +69,18 @@ export default function Hero({ visible }: { visible: boolean }) {
         >
           <span
             className="cursor-default inline-block"
-            onMouseEnter={hayden.start}
-            onMouseLeave={hayden.stop}
+            onMouseEnter={amarendra.start}
+            onMouseLeave={amarendra.stop}
           >
-            {hayden.display}
+            {amarendra.display}
           </span>
           <br />
           <span
             className="text-[#2E2E2E] cursor-default inline-block"
-            onMouseEnter={thai.start}
-            onMouseLeave={thai.stop}
+            onMouseEnter={mishra.start}
+            onMouseLeave={mishra.stop}
           >
-            {thai.display}
+            {mishra.display}
           </span>
         </motion.h1>
 
@@ -89,9 +89,9 @@ export default function Hero({ visible }: { visible: boolean }) {
           animate={visible ? show : hide}
           className="text-[#888] text-sm leading-relaxed pt-2"
         >
-          Frontend software engineer at CrowdStrike, building high-performance
-          interfaces trusted by security teams across the globe. Passionate
-          about clean architecture, seamless user experiences, and code that scales.
+          CS student at SDSU building things from scratch. React, Next.js, and TypeScript
+          on the frontend, compilers, assemblers, and security tools on the systems side.
+          Passionate about understanding how things work at every layer of the stack.
         </motion.p>
       </div>
 
@@ -118,16 +118,17 @@ export default function Hero({ visible }: { visible: boolean }) {
         className="absolute bottom-6 left-0 right-0 hidden md:flex items-center gap-12 px-8 md:px-14"
       >
         <div className="shrink-0">
-          <p className="font-mono text-[13px] tracking-[0.2em] text-[#777] uppercase leading-snug">Contributed to</p>
-          <p className="font-mono text-[13px] tracking-[0.2em] text-[#777] uppercase leading-snug">world-class teams</p>
+          <p className="font-mono text-[13px] tracking-[0.2em] text-[#777] uppercase leading-snug">Technologies</p>
+          <p className="font-mono text-[13px] tracking-[0.2em] text-[#777] uppercase leading-snug">I work with</p>
         </div>
 
         <div className="w-[1px] h-10 bg-[#2a2a2a] shrink-0" />
 
         <div className="flex items-center gap-14">
-          <img src="/crowdstrike.svg" alt="CrowdStrike" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
-          <img src="/tesla.svg" alt="Tesla" className="h-12 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
-          <img src="/amazon.svg" alt="Amazon" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/react.svg" alt="React" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/nextjs.svg" alt="Next.js" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/typescript.svg" alt="TypeScript" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
+          <img src="/python.svg" alt="Python" className="h-7 w-auto opacity-45 hover:opacity-75 transition-opacity duration-300" style={{ filter: "var(--logo-filter)" }} />
         </div>
       </motion.div>
     </section>

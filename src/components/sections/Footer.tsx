@@ -6,10 +6,10 @@ export default function Footer() {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 border border-red-brand flex items-center justify-center">
-            <span className="font-mono text-[9px] text-foreground">HT</span>
+            <span className="font-mono text-[9px] text-foreground">AM</span>
           </div>
           <span className="font-mono text-xs text-gray-500">
-            © {new Date().getFullYear()} Hayden Thai
+            © {new Date().getFullYear()} Amarendra Mishra
           </span>
         </div>
 

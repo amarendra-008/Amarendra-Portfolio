@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 const SKILLS = [
-  { category: "Languages", items: ["TypeScript", "Python", "Go", "C++", "Rust"] },
-  { category: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
-  { category: "Backend", items: ["Node.js", "FastAPI", "gRPC", "REST APIs"] },
-  { category: "Infrastructure", items: ["AWS", "Docker", "Kubernetes", "PostgreSQL", "Redis"] },
+  { category: "Languages", items: ["TypeScript", "Python", "C", "Java", "MIPS Assembly"] },
+  { category: "Frontend", items: ["React", "Next.js", "React Native", "Tailwind CSS"] },
+  { category: "Backend", items: ["Node.js", "Express", "PostgreSQL", "REST APIs"] },
+  { category: "Tools", items: ["Git", "Expo", "Pytest", "SQLite"] },
 ];
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -31,12 +31,12 @@ function PhotoCard() {
     <div style={{ perspective: "800px" }} onMouseMove={onMove} onMouseLeave={onLeave}>
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative aspect-[4/3] p-3"
+        className="relative aspect-square p-3"
       >
         <div className="absolute top-0 left-0 w-10 h-10 border-t-[3px] border-l-[3px] border-[#E01B22]" style={{ transform: "translateZ(20px)" }} />
         <div className="absolute bottom-0 right-0 w-10 h-10 border-b-[3px] border-r-[3px] border-[#E01B22]" style={{ transform: "translateZ(20px)" }} />
         <div className="w-full h-full border border-gray-800 overflow-hidden">
-          <img src="/hayden.jpg" alt="Hayden Thai" className="w-full h-full object-cover object-top" />
+          <img src="/amarendra.png" alt="Amarendra Mishra" className="w-full h-full object-cover object-center" />
         </div>
       </motion.div>
     </div>
@@ -70,13 +70,13 @@ export default function About() {
           <PhotoCard />
           <div className="space-y-4 text-gray-400 text-sm leading-relaxed">
             <p>
-              Software engineer with a passion for building fast, accessible, and maintainable
-              digital products. Specializing in full-stack development with a focus on frontend
-              performance and developer experience.
+              CS student at SDSU with a passion for building real things. From React and Next.js
+              web apps to compilers and security tools, I learn best by doing and shipping.
             </p>
             <p>
-              Outside of work, exploring hardware acceleration, contributing to open source,
-              and hiking. Great software lives at the intersection of technical rigor and human empathy.
+              Outside of class, I spend time on personal projects, exploring systems programming,
+              and pushing code. I believe the best way to grow as a developer is to build things
+              that actually work.
             </p>
           </div>
         </motion.div>
@@ -95,9 +95,9 @@ export default function About() {
               <img src="/sdsu.svg" alt="SDSU" className="h-8 w-auto shrink-0" />
               <div className="w-[1px] h-10 bg-gray-800 shrink-0" />
               <div>
-                <p className="text-foreground text-sm font-medium leading-snug">B.S. Computer Engineering</p>
+                <p className="text-foreground text-sm font-medium leading-snug">B.S. Computer Science</p>
                 <p className="font-mono text-[10px] tracking-[0.2em] text-gray-500 uppercase mt-1">
-                  San Diego State University · 2025
+                  San Diego State University · 2028
                 </p>
               </div>
             </div>
