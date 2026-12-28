@@ -110,7 +110,6 @@ function ProjectRow({ project, index, onLock }: { project: (typeof PROJECTS)[0];
         </div>
 
         <span className="absolute right-0 top-1/2 -translate-y-1/2 font-mono text-[10px] text-gray-600 group-hover:text-red-brand transition-colors duration-300">
-          🔒
         </span>
       </div>
     </motion.div>
@@ -146,7 +145,7 @@ export default function Work() {
             key={project.index}
             project={project}
             index={i}
-            onLock={(action) => setPendingAction(() => action)}
+            onLock={(action) => action()}
           />
         ))}
       </div>

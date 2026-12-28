@@ -106,7 +106,7 @@ function SocialItem({
 }
 
 function ConnectModal({ onClose }: { onClose: () => void }) {
-  const [unlocked, setUnlocked] = useState(false);
+  const [unlocked, setUnlocked] = useState(true);
   const [lockOpen, setLockOpen] = useState(false);
 
   return (

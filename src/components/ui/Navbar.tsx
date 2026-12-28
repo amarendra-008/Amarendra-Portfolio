@@ -64,7 +64,7 @@ export default function Navbar({ visible }: { visible: boolean }) {
   const [open, setOpen]         = useState(false);
   const [active, setActive]     = useState("Home");
   const [scrolled, setScrolled] = useState(false);
-  const [navUnlocked, setNavUnlocked] = useState(false);
+  const [navUnlocked, setNavUnlocked] = useState(true);
   const [lockOpen, setLockOpen] = useState(false);
   const { navigate }            = usePageTransition();
 
@@ -79,7 +79,7 @@ export default function Navbar({ visible }: { visible: boolean }) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const close = () => { setOpen(false); setNavUnlocked(false); };
+  const close = () => { setOpen(false);  };
 
   const handleNav = (e: React.MouseEvent, href: string, label?: string) => {
     e.preventDefault();
